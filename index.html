@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xian — Films, séries, animés et dramas en streaming</title>
+  <meta name="description" content="Xian réunit films, séries, animés, dramas et scans dans une seule application Android, et les envoie sur votre Smart TV ou votre PC en un scan de QR code. Un mois d’essai gratuit, puis 2 000 FCFA par mois.">
+  <meta property="og:title" content="Xian — Films, séries, animés et dramas en streaming">
+  <meta property="og:description" content="Un catalogue géant sur le téléphone, la TV et le PC. Essai gratuit d’un mois, puis 2 000 FCFA par mois.">
+  <meta property="og:image" content="assets/xian_logo.png">
+  <link rel="icon" href="assets/xian_logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-blue"></span><span class="orb orb-cyan"></span><span class="orb orb-red"></span><span class="grid-lines"></span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Xian — retour à l’accueil">
+        <img src="assets/xian_logo.png" alt="Logo Xian" width="44" height="44">
+        <span>Xian<small>Streaming</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#ecrans">TV &amp; PC</a>
+        <a href="#installation">Installation</a>
+        <a href="#abonnement">Abonnement</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-small nav-cta" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Télécharger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="live-dot"></span> Nouveau · Sur TV &amp; PC</p>
+          <h1 class="split-title"><span class="line"><span>Films, séries, animés.</span></span><span class="line"><span class="gradient-text">Sur tous vos écrans.</span></span></h1>
+          <p class="hero-lead">
+            Xian rassemble un immense catalogue de films, séries, animés, dramas asiatiques et
+            scans dans une seule application Android. Reprenez où vous en étiez, téléchargez pour
+            regarder hors connexion, et envoyez la lecture sur votre Smart TV en scannant un QR code.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Télécharger Xian gratuitement</a>
+            <a class="btn btn-ghost btn-large" href="#ecrans">Regarder sur la TV</a>
+          </div>
+          <ul class="hero-benefits">
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> 1 mois offert, accès complet</li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Android, TV &amp; PC</li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 000 FCFA / mois ensuite</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container stats-grid reveal">
+        <div class="stat"><strong><span class="counter" data-target="5">0</span></strong><span>univers : films, séries, animés, dramas, scans</span></div>
+        <div class="stat"><strong><span class="counter" data-target="30">0</span> jours</strong><span>d’essai gratuit, accès complet</span></div>
+        <div class="stat"><strong>VF · VOSTFR</strong><span>selon les titres</span></div>
+        <div class="stat"><strong><span class="counter" data-target="1">0</span></strong><span>abonnement simple, sans engagement</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogue">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow center"><span class="live-dot"></span> Tout au même endroit</p>
+          <h2>Un catalogue pour <span class="gradient-text">toute la famille.</span></h2>
+          <p>Cherchez un titre, parcourez les rangées par genre, ajoutez à « Ma liste » et reprenez chaque épisode exactement là où vous l’avez laissé.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="spot step-card reveal"><span>🎬</span><h3>Films</h3><p>Les sorties récentes et les grands classiques, en haute qualité selon votre connexion.</p></article>
+          <article class="spot step-card reveal"><span>📺</span><h3>Séries</h3><p>Saisons complètes, épisode suivant automatique, choix de la langue.</p></article>
+          <article class="spot step-card reveal"><span>✨</span><h3>Animés &amp; dramas</h3><p>Les animés et dramas asiatiques les plus suivis, en VF ou VOSTFR.</p></article>
+          <article class="spot step-card highlight reveal"><span>⬇️</span><h3>Hors connexion</h3><p>Téléchargez vos épisodes en Wi-Fi et regardez-les partout, sans données.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecrans">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow center"><span class="live-dot"></span> Sans rien installer sur la TV</p>
+          <h2>Votre film, <span class="gradient-text">en grand.</span></h2>
+          <p>Pas d’application à installer sur la TV, pas de câble : ouvrez une adresse, scannez le QR code avec Xian, puis naviguez avec la télécommande de la TV ou avec votre téléphone.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="spot step-card reveal"><span>01</span><h3>Ouvrez xiantv.web.app</h3><p>Dans le navigateur de la Smart TV (Samsung, LG, Android TV, Hisense…) ou de l’ordinateur.</p></article>
+          <article class="spot step-card reveal"><span>02</span><h3>Scannez avec Xian</h3><p>Touchez l’icône TV en haut de l’accueil de Xian et scannez le QR code affiché.</p></article>
+          <article class="spot step-card reveal"><span>03</span><h3>Naviguez à la télécommande</h3><p>Accueil, recherche, saisons, épisodes : tout se pilote avec les flèches et OK.</p></article>
+          <article class="spot step-card highlight reveal"><span>04</span><h3>Même hors du Wi-Fi</h3><p>Si le téléphone change de réseau, la TV continue par Internet, sans couper.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="installation">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow center"><span class="live-dot"></span> Installation en 1 minute</p>
+          <h2>Prêt en <span class="gradient-text">quatre étapes.</span></h2>
+        </div>
+        <div class="steps-grid">
+          <article class="spot step-card reveal"><span>01</span><h3>Téléchargez</h3><p>Touchez le bouton ci-dessous pour récupérer l’APK officiel de Xian.</p></article>
+          <article class="spot step-card reveal"><span>02</span><h3>Autorisez</h3><p>Si Android le demande, autorisez l’installation depuis votre navigateur.</p></article>
+          <article class="spot step-card reveal"><span>03</span><h3>Inscrivez-vous</h3><p>Entrez votre numéro de téléphone : le mois d’essai démarre aussitôt.</p></article>
+          <article class="spot step-card highlight reveal"><span>04</span><h3>Profitez</h3><p>Regardez sur le téléphone, ou envoyez sur la TV en un scan.</p></article>
+        </div>
+        <p class="page-note"><a class="btn btn-primary btn-large" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Télécharger l’APK Xian</a></p>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="abonnement">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow center"><span class="live-dot"></span> Simple et sans engagement</p>
+          <h2>Un mois offert.<br><span class="gradient-text">Puis un seul abonnement.</span></h2>
+          <p>Chaque nouvel appareil bénéficie d’un mois d’essai avec l’accès complet. Ensuite, un abonnement unique à 2 000 FCFA pour 30 jours, renouvelable sur WhatsApp.</p>
+        </div>
+        <div class="pricing-grid two">
+          <article class="spot price-card reveal">
+            <span class="price-tag">Découverte</span>
+            <h3>Essai gratuit</h3>
+            <p class="price"><strong>0</strong> FCFA</p>
+            <p class="duration">1 mois · premier compte de l’appareil</p>
+            <ul><li>Accès complet au catalogue</li><li>Téléchargements hors connexion</li><li>Lecture sur TV et PC</li></ul>
+            <a class="btn btn-ghost btn-block" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive">Commencer l’essai</a>
+          </article>
+          <article class="spot price-card featured reveal">
+            <span class="price-tag gold-tag">Abonnement Xian</span>
+            <h3>Mensuel</h3>
+            <p class="price"><strong>2 000</strong> FCFA</p>
+            <p class="duration">30 jours · sans engagement</p>
+            <ul><li>Tout le catalogue : films, séries, animés, dramas, scans</li><li>Téléchargements hors connexion</li><li>Téléphone, TV et PC</li><li>Activation rapide sur WhatsApp</li></ul>
+            <a class="btn btn-primary btn-block" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive">Télécharger Xian</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><h2>Questions <span class="gradient-text">fréquentes</span></h2></div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">L’essai gratuit est-il vraiment gratuit ?<span></span></button>
+            <div class="faq-answer"><p>Oui. À la première inscription sur un appareil, vous recevez un mois d’essai avec l’accès complet, sans carte bancaire. Un même appareil ne peut pas consommer plusieurs essais en changeant de numéro ou en réinstallant l’application.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">Comment m’abonner ?<span></span></button>
+            <div class="faq-answer"><p>À la fin de l’essai, Xian affiche un bouton « S’abonner sur WhatsApp » avec votre identifiant de compte. Après le paiement de 2 000 FCFA, votre accès est activé pour 30 jours.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">Comment regarder Xian sur ma TV ou mon PC ?<span></span></button>
+            <div class="faq-answer"><p>Sur la TV ou l’ordinateur, ouvrez <strong>xiantv.web.app</strong> : un QR code apparaît. Dans Xian, touchez l’icône TV de l’accueil et scannez-le. Naviguez ensuite avec la télécommande de la TV ou celle de l’application. Gardez simplement Xian ouvert sur le téléphone.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">Je réinstalle l’application, je perds mon abonnement ?<span></span></button>
+            <div class="faq-answer"><p>Non. Entrez le même numéro de téléphone sur le même appareil : Xian retrouve automatiquement votre compte. Sur un nouveau téléphone, le support vous donne un code de récupération.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">Pourquoi une APK et pas le Play Store ?<span></span></button>
+            <div class="faq-answer"><p>L’APK permet d’installer Xian directement, sans attendre une boutique. Le bouton « Télécharger » récupère le fichier officiel : ouvrez-le puis autorisez l’installation si Android le demande.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-card reveal">
+        <img src="assets/xian_logo.png" alt="" width="92" height="92">
+        <h2>Votre prochaine soirée commence ici.</h2>
+        <p>Téléchargez Xian, activez votre mois gratuit et regardez sur le téléphone, la TV ou le PC.</p>
+        <a class="btn btn-white btn-large" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Télécharger Xian gratuitement</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#accueil"><img src="assets/xian_logo.png" alt="Logo Xian" width="40" height="40"><span>Xian<small>Streaming</small></span></a>
+      <p>Films, séries, animés et dramas, sur tous vos écrans.</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="#catalogue">Catalogue</a><a href="#ecrans">TV &amp; PC</a><a href="#abonnement">Abonnement</a><a href="#faq">FAQ</a><a href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive">Télécharger</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Xian. Tous droits réservés.</p>
+      <p>Android est une marque de Google LLC.</p>
+    </div>
+  </footer>
+
+  <a class="floating-download" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive" aria-label="Télécharger Xian gratuitement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Télécharger</span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>
