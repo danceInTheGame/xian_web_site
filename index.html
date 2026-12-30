@@ -17,6 +17,15 @@
     <span class="orb orb-blue"></span><span class="orb orb-cyan"></span><span class="orb orb-red"></span><span class="grid-lines"></span>
   </div>
 
+  <div class="update-bar" id="updateBar" role="status" aria-live="polite" hidden>
+    <div class="container update-bar-inner">
+      <span class="update-bar-badge"><span class="live-dot"></span> Nouveau</span>
+      <p class="update-bar-text"><strong id="updateBarTitle">Une nouvelle version de Xian est disponible.</strong> <span id="updateBarNotes"></span></p>
+      <a class="btn btn-white btn-small update-bar-cta" href="https://danceinthegame.github.io/xian_web_site/xian.apk" download="Xian.apk" type="application/vnd.android.package-archive">Mettre à jour</a>
+      <button class="update-bar-close" id="updateBarClose" type="button" aria-label="Masquer">×</button>
+    </div>
+  </div>
+
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#accueil" aria-label="Xian — retour à l’accueil">

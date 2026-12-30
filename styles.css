@@ -500,3 +500,40 @@ section { scroll-margin-top: calc(var(--header-h) + 18px); }
 .nav-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 1040px) { .nav-guide-body { grid-template-columns: 1fr; justify-items: center; } .nav-guide-list { width: 100%; } }
 @media (max-width: 760px) { .nav-guide { padding: 22px 16px; } .nav-guide-list { grid-template-columns: 1fr; } .mouse-demo { width: 100%; max-width: 300px; } }
+
+
+/* ---------- Bandeau « nouvelle version » ---------- */
+:root { --bar-h: 0px; }
+.site-header { top: var(--bar-h); }
+.hero { padding-top: calc(var(--header-h) + var(--bar-h) + 58px); }
+@media (max-width: 1040px) { .hero { padding-top: calc(var(--header-h) + var(--bar-h) + 42px); } }
+.update-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 110; color: #fff;
+  background: linear-gradient(92deg, #7c3aed 0%, #a855f7 45%, #ff4d5e 120%);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, .45);
+  animation: update-bar-in .5s ease both;
+}
+.update-bar[hidden] { display: none; }
+.update-bar-inner { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+.update-bar-badge {
+  display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255,255,255,.18); font-size: .78rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase;
+}
+.update-bar-text { margin: 0; flex: 1; font-size: .95rem; line-height: 1.4; }
+.update-bar-text span { opacity: .9; }
+.update-bar-cta { flex: none; }
+.update-bar-close {
+  flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.16); color: #fff; font-size: 1.3rem; line-height: 1;
+}
+.update-bar-close:hover { background: rgba(255,255,255,.28); }
+@keyframes update-bar-in { from { transform: translateY(-100%); } to { transform: none; } }
+@media (max-width: 760px) {
+  .update-bar-inner { flex-wrap: wrap; gap: 8px 10px; }
+  .update-bar-text { flex-basis: calc(100% - 140px); font-size: .88rem; }
+  .update-bar-badge { display: none; }
+  .update-bar-cta { order: 3; width: 100%; justify-content: center; }
+  .update-bar-close { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .update-bar { animation: none; } }
+section { scroll-margin-top: calc(var(--header-h) + var(--bar-h) + 18px); }

@@ -213,4 +213,39 @@
       }
     });
   });
+  // Bandeau « nouvelle version » : lit l'annonce publiée dans la base
+  // (config/app) et l'affiche jusqu'à la date prévue. Rien ne s'affiche
+  // si l'annonce est réservée à des testeurs ou si la base est injoignable.
+  (async () => {
+    const bar = document.getElementById('updateBar');
+    if (!bar) return;
+    const fields = ['update_version', 'update_notes', 'update_testers', 'update_site_until'];
+    const url = 'https://firestore.googleapis.com/v1/projects/xian1-28ddd/databases/(default)/documents/config/app?'
+      + fields.map((f) => 'mask.fieldPaths=' + f).join('&');
+    let f;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return;
+      f = (await res.json()).fields || {};
+    } catch (_) { return; }
+    const version = f.update_version && f.update_version.stringValue;
+    const until = f.update_site_until && Date.parse(f.update_site_until.timestampValue);
+    const testers = (f.update_testers && f.update_testers.arrayValue && f.update_testers.arrayValue.values) || [];
+    if (!version || !until || Date.now() > until || testers.length) return;
+    const key = 'xian-update-bar-' + version;
+    try { if (sessionStorage.getItem(key)) return; } catch (_) {}
+    document.getElementById('updateBarTitle').textContent = 'Xian ' + version + ' est disponible.';
+    const notes = f.update_notes && f.update_notes.stringValue;
+    document.getElementById('updateBarNotes').textContent = notes || 'Téléchargez-la et installez-la par-dessus votre version actuelle : votre compte est conservé.';
+    const root = document.documentElement;
+    const fit = () => root.style.setProperty('--bar-h', bar.hidden ? '0px' : bar.offsetHeight + 'px');
+    bar.hidden = false;
+    fit();
+    window.addEventListener('resize', fit);
+    document.getElementById('updateBarClose').addEventListener('click', () => {
+      bar.hidden = true;
+      fit();
+      try { sessionStorage.setItem(key, '1'); } catch (_) {}
+    });
+  })();
 })();
