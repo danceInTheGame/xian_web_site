@@ -222,12 +222,21 @@
     const fields = ['update_version', 'update_notes', 'update_testers', 'update_site_until'];
     const url = 'https://firestore.googleapis.com/v1/projects/xian1-28ddd/databases/(default)/documents/config/app?'
       + fields.map((f) => 'mask.fieldPaths=' + f).join('&');
+    // Une seule lecture de la base par visiteur toutes les 6 h.
+    const cacheKey = 'xian-update-info-v1';
     let f;
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) return;
-      f = (await res.json()).fields || {};
-    } catch (_) { return; }
+      const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (c && Date.now() - c.at < 6 * 3600 * 1000) f = c.fields;
+    } catch (_) {}
+    if (!f) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        f = (await res.json()).fields || {};
+        try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), fields: f })); } catch (_) {}
+      } catch (_) { return; }
+    }
     const version = f.update_version && f.update_version.stringValue;
     const until = f.update_site_until && Date.parse(f.update_site_until.timestampValue);
     const testers = (f.update_testers && f.update_testers.arrayValue && f.update_testers.arrayValue.values) || [];
